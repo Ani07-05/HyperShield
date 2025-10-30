@@ -1,0 +1,50 @@
+# Build artifacts
+build/
+build-static/
+bin/
+*.o
+*.a
+*.so
+*.dylib
+
+# Binaries
+hypershield
+hypershield-static
+
+# VIB files (built artifacts)
+*.vib
+vib-final/
+vib-build/
+
+# Test artifacts
+/tmp/hypershield-test/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Credentials and secrets
+*.key
+*.pem
+*.crt
+secrets.json
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.egg-info/
+
+# Temporary files
+*.tmp
+*.bak

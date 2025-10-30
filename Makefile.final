@@ -1,0 +1,38 @@
+CC = gcc
+# Hardcoding CFLAGS because pkg-config is unreliable in this container
+CFLAGS = -Wall -Wextra -std=c11 -O2 -static -fstack-protector-strong -Iinclude -I/usr/include
+
+LDFLAGS = -static -pthread
+
+# Hardcoding LIBS in the correct order for static linking on Alpine
+LIBS = -lcurl -ljson-c -lssh2 -lssl -lcrypto -lnghttp2 -lz -lzstd -lbrotlidec -lbrotlicommon -lidn2 -lpsl -lunistring
+
+SRC_DIR = src
+BUILD_DIR = build-static
+BIN_DIR = bin
+
+SOURCES = $(wildcard $(SRC_DIR)/*.c)
+OBJECTS = $(patsubst $(SRC_DIR)/%.c,$(BUILD_DIR)/%.o,$(SOURCES))
+TARGET = $(BIN_DIR)/hypershield-static
+
+.PHONY: all clean
+
+all: directories $(TARGET)
+
+directories:
+	@mkdir -p $(BUILD_DIR)
+	@mkdir -p $(BIN_DIR)
+
+$(TARGET): $(OBJECTS)
+	@echo "Linking with hardcoded flags: $(LIBS)"
+	$(CC) $(OBJECTS) -o $(TARGET) $(LDFLAGS) $(LIBS)
+	@echo "--- BUILD SUCCESSFUL ---"
+	@ls -lh $(TARGET)
+	@file $(TARGET)
+
+$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c include/hypershield.h
+	@echo "Compiling $<..."
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	rm -rf $(BUILD_DIR) $(TARGET)

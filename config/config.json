@@ -1,0 +1,11 @@
+{
+  "mfa_service": {
+    "url": "http://192.168.122.1:8000",
+    "timeout": 5
+  },
+  "security": {
+    "default_action": "deny",
+    "mfa_timeout": 120,
+    "log_all_commands": true
+  }
+}
