@@ -5,6 +5,7 @@ bin/
 *.o
 *.a
 *.so
+*.so.*
 *.dylib
 
 # Binaries
@@ -48,3 +49,15 @@ __pycache__/
 # Temporary files
 *.tmp
 *.bak
+
+# Old/redundant files
+Makefile.alpine
+Makefile.static
+*_final.py
+*_launcher*.py
+install-hypershield.sh
+cleanup.sh
+
+# Database files (if generated)
+*.db
+*.sqlite
