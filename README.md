@@ -1,6 +1,6 @@
 # HyperShield - ESXi MFA Gateway
 
-**BlackHat 2025 Arsenal Submission**
+
 
 ## Overview
 
